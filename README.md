@@ -30,6 +30,11 @@
 - **Top Matches:** Ranks the best-fitting Kerala crops with confidence scores and Malayalam names.
 - **Honest Model Card:** Shows accuracy, macro-F1, top-3 accuracy, training ranges and whether the model used real or synthetic data.
 - **History:** Keeps your recent soil checks so you can compare fields over time.
+### 💹 Mandi Price Dashboard
+- **Daily Prices:** Track modal, minimum and maximum wholesale prices for every crop and district in the dataset.
+- **Market Comparison:** See which district pays the most for a crop, and by what premium over the cheapest market in view.
+- **Honest Signals:** A transparent range-based indicator shows whether today's price is high or low against the last 90 days — clearly labelled as a heuristic, not a forecast.
+- **Built-in Data Health:** A coverage matrix and integrity report make missing reporting periods visible instead of silently hiding them.
 
 ### 💬 Malayalam Chatbot
 - **Multilingual Support:** Interact with the dashboard in English or Malayalam.
@@ -63,7 +68,7 @@ To run Karsh.Ai locally, follow these steps:
 
 1. **Clone the Repository:**
    ```bash
-   git clone https://github.com/SRDxRestricted/Karsh.Ai
+   git clone https://github.com/Shreyasu1016/Karsh.Ai
    cd Karsh.Ai
    ```
 
@@ -139,6 +144,26 @@ python -m soil_advisor.train
 The model and its metadata are written to the gitignored `models/` folder. The UI
 shows the data source and metrics so a demo model is never mistaken for a
 production one. See `data/README.md` for details.
+│   └── 5_Mandi_Prices.py
+├── data/
+│   └── mandi_prices.csv    # Daily crop price dataset
+├── mandi_prices/           # Price loading, analytics, charts, formatting
+├── scheme_recommender/     # Logic & Data for govt schemes
+├── early_warning_system/   # Weather monitoring & Alerts
+├── imageProcessing/        # Plant disease identification logic
+├── Malayalam TTS/          # Voice processing assets
+└── tests/                  # pytest suite for the price analytics
+```
+
+---
+
+## 📊 Data note
+
+The bundled `data/mandi_prices.csv` is a **synthetic preview dataset**, not a live
+market feed. It covers 11 districts and 7 crops, and each crop is only reported
+for part of the year. The dashboard derives its date filters from this coverage
+instead of assuming a full calendar year, and hides rows dated in the future by
+default. Swap in a real Agmarknet export with the same column names to go live.
 
 ---
 
